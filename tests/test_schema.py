@@ -8,16 +8,16 @@ SAVE = {"bbox_2d": [10, 10, 90, 30], "type": "button", "label": "Save"}
 
 
 def test_valid_output_needs_no_repair():
-    elements, repairs, dropped = parse_elements(json.dumps([SAVE]))
+    elements, notes = parse_elements(json.dumps([SAVE]))
     assert elements[0].label == "Save"
-    assert repairs == dropped == []
+    assert notes == []
 
 
 def test_code_fence_and_surrounding_text_are_repaired():
-    elements, repairs, _ = parse_elements(f"```json\n{json.dumps([SAVE])}\n```")
-    assert len(elements) == 1 and repairs == ["removed code fence"]
-    elements, repairs, _ = parse_elements(f"Here: {json.dumps([SAVE])} Done.")
-    assert len(elements) == 1 and repairs == ["ignored text around JSON"]
+    elements, notes = parse_elements(f"```json\n{json.dumps([SAVE])}\n```")
+    assert len(elements) == 1 and notes == ["removed code fence"]
+    elements, notes = parse_elements(f"Here: {json.dumps([SAVE])} Done.")
+    assert len(elements) == 1 and notes == ["ignored text around JSON"]
 
 
 @pytest.mark.parametrize(
@@ -37,7 +37,7 @@ def test_unusable_output_raises(text):
 
 
 def test_bad_elements_are_dropped_without_losing_good_ones():
-    elements, _, dropped = parse_elements(json.dumps([
+    elements, notes = parse_elements(json.dumps([
         SAVE,
         {"bbox_2d": [1, 2, 3, 4]},
         {**SAVE, "bbox_2d": [90, 10, 10, 30]},
@@ -46,7 +46,7 @@ def test_bad_elements_are_dropped_without_losing_good_ones():
         "text",
     ]))
     assert len(elements) == 1
-    assert dropped == [
+    assert notes == [
         "element 2: invalid label",
         "element 3: invalid item",
         "element 4: invalid bbox_2d",

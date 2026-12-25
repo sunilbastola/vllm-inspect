@@ -23,22 +23,41 @@ A local-first vision-language inspection prototype built on **Apple Silicon (M5 
   - Time-to-First-Token (`ttft_s`), total time, decode time, and output token rate (`tokens_per_sec`)
   - Process RSS memory before and after inference (`rss_before_mb`, `rss_after_run_mb`, `rss_delta_mb`), plus peak MLX memory (`mlx_peak_mb`), which is the reliable figure for GPU use
 
-### Stage 3: Structured Output, Repair & Fallback (`schema.py`, `layout.py`, `inspector.py`) — `[x] Completed`
-- **The model locates, code judges.** Qwen2.5-VL-3B returns a box and label for each element. `layout.py` then measures overlap and contrast from those boxes and the pixels.
-- Why: seven prompts asking the model to describe or judge the layout gave no usable difference between a broken screen and its clean twin. Asking it to locate elements did.
-- `inspect_image()` returns `findings`, `no_findings` (not proof the UI is fine) or `abstained` with a reason.
-- Repairs formatting only. Cut-off JSON is never completed by guessing.
+### Stage 3: Structured Output, Repair & Fallback (`schema.py`, `layout.py`, `vision_text.py`, `inspector.py`) — `[x] Completed`
+Two locators find elements, and `layout.py` measures defects from their boxes:
 
-Detection on 14 generated screens (`benchmarks/layout/`). The prompt was chosen on the two `settings` screens; the other 12 were unseen:
+| Check | Locator | Works on |
+|---|---|---|
+| Contrast | macOS Vision text recognition | Any screen, including dense ones |
+| Overlap | Qwen2.5-VL-3B | Screens with up to 40 lines of text (`MAX_TEXT_FOR_OVERLAP`) |
 
-| | Settings (tuned on) | 12 unseen screens |
+- The model is never asked to judge a layout. Seven prompts asking it to describe or judge gave no usable difference between a broken screen and its clean twin.
+- `inspect_image()` returns `findings`, `no_findings` or `abstained`. `not_checked` lists any check that could not run and why, so `no_findings` must be read together with it.
+- Repairs only the formatting of model output. Cut-off JSON is never completed by guessing.
+
+Detection on 14 generated screens (`benchmarks/layout/`). The prompt was chosen on the two `settings` screens; the other 12 were not used for tuning:
+
+| | Settings (tuned on) | 12 other screens |
 |---|---|---|
 | Faint text | 1/1 | 3/3 |
 | Overlapping text | 1/1 | 2/3 |
 | Covered button | 0/1 | 1/3 |
 | Clean screens with no false alarm | 1/1 | 3/3 |
 
-Known limits: covered buttons are usually missed; only overlap and contrast are checked; dense real screenshots such as `sample_ui.png` make the model repeat itself until the token limit, so the inspector abstains.
+Known limits: covered buttons are usually missed; only overlap and contrast are checked; text too faint for Vision to read is not reported; the 40-line limit is a guess between 15 (works) and 82 (loops). The first Vision call by a program can take about 25 seconds; later ones take well under a second.
+
+#### Experiment: tiling dense screenshots (not adopted)
+
+Tested on the 3024x1964 `sample_ui.png`, which has no planted defects. Tiles overlapped and boxes without labels were accepted.
+
+| Method | Elements found | False alarms | Time |
+|---|---|---|---|
+| Whole image, model only | none, abstained | 0 | 10 s |
+| 3x2 tiles | 41, with 2 of 6 tiles looping | 6 | 46 s |
+| 5x3 tiles | 79, with 2 of 15 tiles looping; terminal text mostly missed | 7 | 49 s |
+| macOS Vision text recognition | 82, including most terminal text | 0 | 0.2 s (26 s on first use) |
+
+Most of the model's false alarms were boxes drawn around empty space. With the same `layout.py` checks on the 14 test screens, Vision boxes caught all 4 faint-text defects with no false alarms, but none of the 8 overlaps: it merges or trims colliding text. The two locators are complementary, so the inspector uses both.
 
 ### Stage 4: CLI, FastAPI Endpoint & Unit Tests (`cli.py`, `api.py`, `tests/`) — `[ ] Planned`
 - Expose a clean CLI and minimal FastAPI service (`/health`, `/inspect`) and add `pytest` coverage for schema validation, fallbacks, and telemetry calculations.

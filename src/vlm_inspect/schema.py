@@ -36,15 +36,14 @@ class Finding(BaseModel):
 
 class Report(BaseModel):
     # findings:    at least one measured defect
-    # no_findings: nothing measured, which is not proof the UI is fine
-    # abstained:   the model output could not be used; see reason
+    # no_findings: nothing measured by the checks that ran; always read not_checked as well
+    # abstained:   neither check could run
     status: Literal["findings", "no_findings", "abstained"]
     findings: list[Finding] = []
-    reason: str | None = None
-    element_count: int = 0
-    repairs: list[str] = []  # fixes made to the raw text
-    dropped: list[str] = []  # why individual elements were rejected
-    raw_text: str
+    not_checked: dict[Literal["contrast", "overlap"], str] = {}  # check -> why it did not run
+    text_count: int = 0  # lines of text found by macOS Vision
+    notes: list[str] = []  # repairs to the model output and elements that were rejected
+    raw_text: str | None = None  # None when the model was not used
 
 
 def _extract(text: str) -> tuple[list[Any], list[str]]:
@@ -68,22 +67,21 @@ def _extract(text: str) -> tuple[list[Any], list[str]]:
     return data, repairs
 
 
-def parse_elements(text: str) -> tuple[list[LocatedElement], list[str], list[str]]:
-    """Return (elements, repairs, dropped). Raises ValueError if the output is unusable."""
-    items, repairs = _extract(text)
+def parse_elements(text: str) -> tuple[list[LocatedElement], list[str]]:
+    """Return the elements, plus notes on repairs and rejects. Raises ValueError if unusable."""
+    items, notes = _extract(text)
     elements: list[LocatedElement] = []
-    dropped: list[str] = []
     for number, item in enumerate(items, 1):
         try:
             element = LocatedElement.model_validate(item)
         except ValidationError as error:
             fields = sorted({str(e["loc"][0]) if e["loc"] else "item" for e in error.errors()})
-            dropped.append(f"element {number}: invalid {', '.join(fields)}")
+            notes.append(f"element {number}: invalid {', '.join(fields)}")
             continue
         if element in elements:
-            dropped.append(f"element {number}: duplicate")
+            notes.append(f"element {number}: duplicate")
         else:
             elements.append(element)
     if not elements:
         raise ValueError("no usable elements")
-    return elements, repairs, dropped
+    return elements, notes

@@ -1,4 +1,4 @@
-"""Find layout defects from element boxes. The model locates; this code judges."""
+"""Measure layout defects from element boxes found elsewhere."""
 
 from __future__ import annotations
 
@@ -68,7 +68,12 @@ def contrast(image: Image.Image, element: Element) -> float:
     return best
 
 
-def find_defects(image: Image.Image, elements: list[Element]) -> list[Finding]:
+def is_measurable(element: Element) -> bool:
+    left, top, right, bottom = element.box
+    return right - left >= 2 and bottom - top >= 2
+
+
+def find_overlaps(elements: list[Element]) -> list[Finding]:
     findings = []
     for a, b in combinations(elements, 2):
         share = _overlap(a, b)
@@ -78,6 +83,11 @@ def find_defects(image: Image.Image, elements: list[Element]) -> list[Finding]:
                 element=f"{a.label} / {b.label}",
                 description=f"Boxes share {share:.0%} of the smaller element",
             ))
+    return findings
+
+
+def find_low_contrast(image: Image.Image, elements: list[Element]) -> list[Finding]:
+    findings = []
     for element in elements:
         ratio = contrast(image, element)
         if ratio < MIN_CONTRAST:
