@@ -13,6 +13,10 @@ Inspects UI screenshots with a vision-language model running locally on Apple Si
 - Judge memory by `mlx_peak_mb`, not RSS, which misses most GPU memory.
 - Never run two model benchmarks at once: they share the GPU and skew each other's timings.
 - The model can misread small text confidently, so check its answers against the image before trusting a change.
+- The model only locates elements; `layout.py` judges them. Do not ask the 3B model whether a layout is broken: it answers the same for broken and clean screens.
+- Repair only the formatting of model output (`schema.py`); never guess missing content.
+- Never present `no_findings` as "the UI is fine".
+- After changing the prompt, `layout.py` or `schema.py`, run `detect.py` from the vlm-benchmark skill.
 
 ## Working with the user
 - They are learning Claude Code through this project: say briefly which feature is in use and why.

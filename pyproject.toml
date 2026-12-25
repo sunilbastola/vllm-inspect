@@ -9,6 +9,7 @@ dependencies = [
     "mlx-vlm>=0.8.4",
     "pillow>=13.0",
     "psutil>=7.2",
+    "pydantic>=2.14",
 ]
 
 [dependency-groups]

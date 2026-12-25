@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from vlm_inspect import runner as runner_module
-from vlm_inspect.runner import LocalVLMRunner, _load_image
+from vlm_inspect.runner import LocalVLMRunner, load_image
 
 
 @pytest.fixture
@@ -34,15 +34,15 @@ def fake_runner(monkeypatch):
 
 
 def test_large_image_is_shrunk_and_keeps_aspect_ratio(screenshot):
-    assert _load_image(screenshot, 1500).size == (1500, 1000)
+    assert load_image(screenshot, 1500).size == (1500, 1000)
 
 
 def test_small_image_is_not_enlarged(screenshot):
-    assert _load_image(screenshot, 9000).size == (3000, 2000)
+    assert load_image(screenshot, 9000).size == (3000, 2000)
 
 
 def test_no_limit_keeps_original_size(screenshot):
-    assert _load_image(screenshot, None).size == (3000, 2000)
+    assert load_image(screenshot, None).size == (3000, 2000)
 
 
 def test_run_reports_model_token_counts(fake_runner, screenshot):

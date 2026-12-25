@@ -22,7 +22,7 @@ def _rss_mb() -> float:
     return round(proc.memory_info().rss / (1024 * 1024), 2)
 
 
-def _load_image(path: Path, max_side: int | None) -> Image.Image:
+def load_image(path: Path, max_side: int | None) -> Image.Image:
     """Open an image, shrinking it so its longest side is at most max_side."""
     with Image.open(path) as im:
         image = im.convert("RGB")
@@ -115,7 +115,7 @@ class LocalVLMRunner:
         mx.reset_peak_memory()
         # Resizing is timed too: it is part of the wait the user sees.
         start_time = time.perf_counter()
-        images = None if source is None else [_load_image(source, max_image_side)]
+        images = None if source is None else [load_image(source, max_image_side)]
         first_token_time: float | None = None
 
         chunks: list[str] = []

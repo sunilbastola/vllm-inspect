@@ -23,8 +23,22 @@ A local-first vision-language inspection prototype built on **Apple Silicon (M5 
   - Time-to-First-Token (`ttft_s`), total time, decode time, and output token rate (`tokens_per_sec`)
   - Process RSS memory before and after inference (`rss_before_mb`, `rss_after_run_mb`, `rss_delta_mb`), plus peak MLX memory (`mlx_peak_mb`), which is the reliable figure for GPU use
 
-### Stage 3: Structured Output Schema, Repair & Fallback (`schema.py`) — `[ ] Next`
-- Add strict output schema validation and deterministic fallback/repair handling for malformed JSON or low-confidence/ambiguous inputs.
+### Stage 3: Structured Output, Repair & Fallback (`schema.py`, `layout.py`, `inspector.py`) — `[x] Completed`
+- **The model locates, code judges.** Qwen2.5-VL-3B returns a box and label for each element. `layout.py` then measures overlap and contrast from those boxes and the pixels.
+- Why: seven prompts asking the model to describe or judge the layout gave no usable difference between a broken screen and its clean twin. Asking it to locate elements did.
+- `inspect_image()` returns `findings`, `no_findings` (not proof the UI is fine) or `abstained` with a reason.
+- Repairs formatting only. Cut-off JSON is never completed by guessing.
+
+Detection on 14 generated screens (`benchmarks/layout/`). The prompt was chosen on the two `settings` screens; the other 12 were unseen:
+
+| | Settings (tuned on) | 12 unseen screens |
+|---|---|---|
+| Faint text | 1/1 | 3/3 |
+| Overlapping text | 1/1 | 2/3 |
+| Covered button | 0/1 | 1/3 |
+| Clean screens with no false alarm | 1/1 | 3/3 |
+
+Known limits: covered buttons are usually missed; only overlap and contrast are checked; dense real screenshots such as `sample_ui.png` make the model repeat itself until the token limit, so the inspector abstains.
 
 ### Stage 4: CLI, FastAPI Endpoint & Unit Tests (`cli.py`, `api.py`, `tests/`) — `[ ] Planned`
 - Expose a clean CLI and minimal FastAPI service (`/health`, `/inspect`) and add `pytest` coverage for schema validation, fallbacks, and telemetry calculations.
