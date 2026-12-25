@@ -1,0 +1,238 @@
+{
+  "created": "2026-12-25T20:03:51",
+  "model": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+  "case": "sample_ui",
+  "results": [
+    {
+      "max_side": 1512,
+      "answers": [
+        {
+          "ask": "Which file is open in the active editor tab?",
+          "expect": "config.py",
+          "answer": "config.py",
+          "correct": true
+        },
+        {
+          "ask": "What date and time does the menu bar show?",
+          "expect": "5:27",
+          "answer": "Sun 13 Dec 5:27 pm",
+          "correct": true
+        },
+        {
+          "ask": "What Python version is in the status bar?",
+          "expect": "3.14.3",
+          "answer": "Python 3.14.3",
+          "correct": true
+        },
+        {
+          "ask": "Which version of fastapi was installed?",
+          "expect": "0.168.0",
+          "answer": "fastapi-0.168.0",
+          "correct": true
+        }
+      ],
+      "runs": [
+        {
+          "text": "1) config.py\n2) Sun 13 Dec 5:27 pm\n3) Python 3.14.3\n4) fastapi-0.168.0",
+          "telemetry": {
+            "model_id": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+            "image_path": "/Users/sunil/Developer/vllm-inspect/src/vlm_inspect/sample_ui.png",
+            "image_size": [
+              1512,
+              982
+            ],
+            "load_time_s": 0.6571,
+            "ttft_s": 1.4569,
+            "total_time_s": 1.8046,
+            "decode_time_s": 0.3477,
+            "prompt_tokens": 1965,
+            "output_tokens": 43,
+            "tokens_per_sec": 125.84,
+            "rss_before_mb": 3293.03,
+            "rss_after_load_mb": 3261.59,
+            "rss_after_run_mb": 3137.81,
+            "rss_delta_mb": -155.22,
+            "mlx_peak_mb": 3897.72
+          }
+        },
+        {
+          "text": "1) config.py\n2) Sun 13 Dec 5:27 pm\n3) Python 3.14.3\n4) fastapi-0.168.0",
+          "telemetry": {
+            "model_id": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+            "image_path": "/Users/sunil/Developer/vllm-inspect/src/vlm_inspect/sample_ui.png",
+            "image_size": [
+              1512,
+              982
+            ],
+            "load_time_s": 0.6571,
+            "ttft_s": 1.4576,
+            "total_time_s": 1.8369,
+            "decode_time_s": 0.3793,
+            "prompt_tokens": 1965,
+            "output_tokens": 43,
+            "tokens_per_sec": 115.28,
+            "rss_before_mb": 3138.48,
+            "rss_after_load_mb": 3261.59,
+            "rss_after_run_mb": 3340.75,
+            "rss_delta_mb": 202.27,
+            "mlx_peak_mb": 3897.74
+          }
+        }
+      ]
+    },
+    {
+      "max_side": 1280,
+      "answers": [
+        {
+          "ask": "Which file is open in the active editor tab?",
+          "expect": "config.py",
+          "answer": "config.py",
+          "correct": true
+        },
+        {
+          "ask": "What date and time does the menu bar show?",
+          "expect": "5:27",
+          "answer": "Sun 13 Dec 5:27 pm",
+          "correct": true
+        },
+        {
+          "ask": "What Python version is in the status bar?",
+          "expect": "3.14.3",
+          "answer": "Python 3.14.3",
+          "correct": true
+        },
+        {
+          "ask": "Which version of fastapi was installed?",
+          "expect": "0.168.0",
+          "answer": "fastapi-0.168.0",
+          "correct": true
+        }
+      ],
+      "runs": [
+        {
+          "text": "1) config.py\n2) Sun 13 Dec 5:27 pm\n3) Python 3.14.3\n4) fastapi-0.168.0",
+          "telemetry": {
+            "model_id": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+            "image_path": "/Users/sunil/Developer/vllm-inspect/src/vlm_inspect/sample_ui.png",
+            "image_size": [
+              1280,
+              831
+            ],
+            "load_time_s": 0.6571,
+            "ttft_s": 1.1102,
+            "total_time_s": 1.4988,
+            "decode_time_s": 0.3886,
+            "prompt_tokens": 1455,
+            "output_tokens": 43,
+            "tokens_per_sec": 112.64,
+            "rss_before_mb": 3341.17,
+            "rss_after_load_mb": 3261.59,
+            "rss_after_run_mb": 3316.77,
+            "rss_delta_mb": -24.4,
+            "mlx_peak_mb": 3751.89
+          }
+        },
+        {
+          "text": "1) config.py\n2) Sun 13 Dec 5:27 pm\n3) Python 3.14.3\n4) fastapi-0.168.0",
+          "telemetry": {
+            "model_id": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+            "image_path": "/Users/sunil/Developer/vllm-inspect/src/vlm_inspect/sample_ui.png",
+            "image_size": [
+              1280,
+              831
+            ],
+            "load_time_s": 0.6571,
+            "ttft_s": 1.0476,
+            "total_time_s": 1.4049,
+            "decode_time_s": 0.3573,
+            "prompt_tokens": 1455,
+            "output_tokens": 43,
+            "tokens_per_sec": 122.35,
+            "rss_before_mb": 3316.78,
+            "rss_after_load_mb": 3261.59,
+            "rss_after_run_mb": 3317.58,
+            "rss_delta_mb": 0.8,
+            "mlx_peak_mb": 3751.87
+          }
+        }
+      ]
+    },
+    {
+      "max_side": 1024,
+      "answers": [
+        {
+          "ask": "Which file is open in the active editor tab?",
+          "expect": "config.py",
+          "answer": "config.py",
+          "correct": true
+        },
+        {
+          "ask": "What date and time does the menu bar show?",
+          "expect": "5:27",
+          "answer": "Sun 13 Dec 5:27 pm",
+          "correct": true
+        },
+        {
+          "ask": "What Python version is in the status bar?",
+          "expect": "3.14.3",
+          "answer": "Python 3.14.3",
+          "correct": true
+        },
+        {
+          "ask": "Which version of fastapi was installed?",
+          "expect": "0.168.0",
+          "answer": "4.16.0",
+          "correct": false
+        }
+      ],
+      "runs": [
+        {
+          "text": "1) config.py\n2) Sun 13 Dec 5:27 pm\n3) Python 3.14.3\n4) 4.16.0",
+          "telemetry": {
+            "model_id": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+            "image_path": "/Users/sunil/Developer/vllm-inspect/src/vlm_inspect/sample_ui.png",
+            "image_size": [
+              1024,
+              665
+            ],
+            "load_time_s": 0.6571,
+            "ttft_s": 0.6943,
+            "total_time_s": 1.0273,
+            "decode_time_s": 0.333,
+            "prompt_tokens": 963,
+            "output_tokens": 40,
+            "tokens_per_sec": 122.52,
+            "rss_before_mb": 3317.58,
+            "rss_after_load_mb": 3261.59,
+            "rss_after_run_mb": 3302.36,
+            "rss_delta_mb": -15.22,
+            "mlx_peak_mb": 3815.99
+          }
+        },
+        {
+          "text": "1) config.py\n2) Sun 13 Dec 5:27 pm\n3) Python 3.14.3\n4) 4.16.0",
+          "telemetry": {
+            "model_id": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+            "image_path": "/Users/sunil/Developer/vllm-inspect/src/vlm_inspect/sample_ui.png",
+            "image_size": [
+              1024,
+              665
+            ],
+            "load_time_s": 0.6571,
+            "ttft_s": 0.6954,
+            "total_time_s": 1.0208,
+            "decode_time_s": 0.3254,
+            "prompt_tokens": 963,
+            "output_tokens": 40,
+            "tokens_per_sec": 125.18,
+            "rss_before_mb": 3302.36,
+            "rss_after_load_mb": 3261.59,
+            "rss_after_run_mb": 3302.41,
+            "rss_delta_mb": 0.05,
+            "mlx_peak_mb": 3822.37
+          }
+        }
+      ]
+    }
+  ]
+}
