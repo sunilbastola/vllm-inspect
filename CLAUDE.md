@@ -4,6 +4,7 @@ Inspects UI screenshots with a vision-language model running locally on Apple Si
 
 ## Commands (run from the project root)
 - Python: `src/vlm_inspect/.venv/bin/python` (the venv is inside the package folder, not at the root)
+- Inspect images: `./vlm-inspect IMAGE... [--json]`; exit code 3 means some checks did not run
 - Tests: `src/vlm_inspect/.venv/bin/python -m pytest`; they fake the model, so they are quick (about 25 s the first time, while macOS Vision starts up)
 - Scripts need `PYTHONPATH=src`. Add `HF_HUB_OFFLINE=1` to use only cached weights.
 

@@ -59,8 +59,10 @@ Tested on the 3024x1964 `sample_ui.png`, which has no planted defects. Tiles ove
 
 Most of the model's false alarms were boxes drawn around empty space. With the same `layout.py` checks on the 14 test screens, Vision boxes caught all 4 faint-text defects with no false alarms, but none of the 8 overlaps: it merges or trims colliding text. The two locators are complementary, so the inspector uses both.
 
-### Stage 4: CLI, FastAPI Endpoint & Unit Tests (`cli.py`, `api.py`, `tests/`) — `[ ] Planned`
-- Expose a clean CLI and minimal FastAPI service (`/health`, `/inspect`) and add `pytest` coverage for schema validation, fallbacks, and telemetry calculations.
+### Stage 4: CLI, FastAPI Endpoint & Unit Tests (`cli.py`, `api.py`, `tests/`) — `[ ] In Progress`
+- [x] Command line: `./vlm-inspect IMAGE...`, with `--json` and exit codes for scripts.
+- [x] Unit tests for the schema, layout checks, inspector, telemetry and command line.
+- [ ] FastAPI service (`/health`, `/inspect`).
 
 ### Stage 5: Benchmark Sweep & Final Polish (`benchmarks/`, Application Note) — `[ ] Planned`
 - Capture real benchmark runs across image sizes and edge cases in `benchmarks/sample_runs.json` and document key trade-offs and failure modes.
@@ -85,6 +87,22 @@ This is one screenshot, so Stage 5 should repeat it on more images. Pass `max_im
 
 Run from the project root.
 
+### Inspect a screenshot
+```bash
+./vlm-inspect src/vlm_inspect/sample_ui.png
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Every check ran and found nothing |
+| 1 | At least one defect found |
+| 2 | An image could not be inspected, or the command was wrong |
+| 3 | Nothing found, but some checks could not run |
+
+The model is never downloaded unless you add `--allow-download` (about 3 GB).
+
+## Development
+
 ### 1. Activate the environment
 ```bash
 source src/vlm_inspect/.venv/bin/activate
@@ -95,7 +113,7 @@ source src/vlm_inspect/.venv/bin/activate
 python -m pytest
 ```
 
-### 3. Run the model
+### 3. Run the model directly
 ```bash
 PYTHONPATH=src python -c '
 import json
