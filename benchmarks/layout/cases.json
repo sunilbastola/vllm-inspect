@@ -1,0 +1,20 @@
+{
+  "settings_clean.png": [],
+  "settings_broken.png": [
+    {"category": "overlap", "element": "Shown on your public profile"},
+    {"category": "contrast", "element": "Your password expires"},
+    {"category": "overlap", "element": "Delete account"}
+  ],
+  "dash_clean.png": [],
+  "dash_text_overlap.png": [{"category": "overlap", "element": "1,284"}],
+  "dash_faint_text.png": [{"category": "contrast", "element": "Data refreshed"}],
+  "dash_covered_button.png": [{"category": "overlap", "element": "Share link"}],
+  "dark_clean.png": [],
+  "dark_text_overlap.png": [{"category": "overlap", "element": "Use at least 8 characters"}],
+  "dark_faint_text.png": [{"category": "contrast", "element": "Forgot your password"}],
+  "dark_covered_button.png": [{"category": "overlap", "element": "Create account"}],
+  "table_clean.png": [],
+  "table_text_overlap.png": [{"category": "overlap", "element": "Engineer"}],
+  "table_faint_text.png": [{"category": "contrast", "element": "Active"}],
+  "table_covered_button.png": [{"category": "overlap", "element": "Remove"}]
+}

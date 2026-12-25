@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run the inspector with the project's own Python, from any folder.
+root=$(cd "$(dirname "$0")" && pwd)
+PYTHONPATH="$root/src" exec "$root/src/vlm_inspect/.venv/bin/python" -m vlm_inspect.cli "$@"

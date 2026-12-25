@@ -1,0 +1,9 @@
+{
+  "image": "src/vlm_inspect/sample_ui.png",
+  "questions": [
+    {"ask": "Which file is open in the active editor tab?", "expect": "config.py"},
+    {"ask": "What date and time does the menu bar show?", "expect": "5:27"},
+    {"ask": "What Python version is in the status bar?", "expect": "3.14.3"},
+    {"ask": "Which version of fastapi was installed?", "expect": "0.168.0"}
+  ]
+}
